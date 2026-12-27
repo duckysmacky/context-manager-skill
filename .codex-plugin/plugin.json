@@ -1,0 +1,22 @@
+{
+  "name": "context-manager",
+  "version": "1.2.0",
+  "description": "Preserve engineering context across long-running tasks, sessions, and coding agents.",
+  "author": {
+    "name": "duckysmacky",
+    "url": "https://github.com/duckysmacky"
+  },
+  "homepage": "https://github.com/duckysmacky/context-manager-skill",
+  "repository": "https://github.com/duckysmacky/context-manager-skill",
+  "license": "MIT",
+  "keywords": [
+    "context-management",
+    "context",
+    "development",
+    "issue",
+    "engineering",
+    "handoff",
+    "multi-agent"
+  ],
+  "skills": "./skills/"
+}
