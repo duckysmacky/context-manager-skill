@@ -1,6 +1,69 @@
-# Context Manager
+# Context manager
 
-An agent skill for preserving engineering context across long-running tasks, sessions, and coding agents.
+[![version](https://badgen.net/github/tag/duckysmacky/context-manager-skill?label=version&color=blue)](https://github.com/duckysmacky/context-manager-skill/releases/latest)
+
+> Preserve engineering context across long-running tasks, sessions, and coding agents.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `context-manager` | Maintains a persistent `.context/` folder per issue, so long-running features, bugs, investigations and tickets can be resumed by any agent. |
+
+### Usage
+
+*In Codex skills are invoked as `$<skill>` instead of `/<skill>`*
+
+For example, a user can start an issue by invoking the skill with its ticket and
+initial context:
+
+```
+/context-manager Let's work on Jira ticket 'FW-1427'. Here is its description: "cascaded NVMe shelves on a dual-socket server fail to expose all 96 drives. ....". Also here is something that I learned after talking with the engineers: "...". Search the codebase for hot paths, possible issues and related code, then return with a report on your findings
+```
+
+The skill recognizes `FW-1427` as a new ticket-backed issue, scaffolds
+`.context/FW-1427/`, and records the supplied problem statement in `ISSUE.md`.
+
+## Install
+
+### Claude Code
+
+> Recommended for Claude Code in specific
+
+Add my custom skills marketplace:
+
+```bash
+claude plugin marketplace add duckysmacky/duckysmacky-plugin-marketplace
+```
+
+Install the skill as a Claude Code plugin:
+
+```bash
+claude plugin install context-manager@duckysmacky
+```
+
+### Codex
+
+```bash
+codex plugin marketplace add duckysmacky/duckysmacky-plugin-marketplace
+codex plugin add context-manager@duckysmacky
+```
+
+### Antigravity
+
+Antigravity does not support third-party marketplaces, so install straight from the repository:
+
+```bash
+agy plugin install https://github.com/duckysmacky/context-manager-skill
+```
+
+### Other agents
+
+The [`skills`](https://github.com/vercel-labs/skills) CLI supports Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, and other agents. Run it with either `npx` or `bunx`:
+
+```bash
+npx skills add duckysmacky/context-manager-skill
+```
 
 ## About
 
@@ -47,50 +110,13 @@ To scaffold an issue manually, run the bundled helper from the installed skill d
 scripts/new_issue.sh <issue_id> --kind <issue_kind> --title <issue_title> --description <short_description>
 ```
 
-## Install
-
-### Claude Code
-
-> Recomended for Claude Code in specific
-
-Add my custom skills marketplace:
-
-```bash
-claude plugin marketplace add duckysmacky/duckysmacky-plugin-marketplace
-```
-
-Install the skill as a Claude Code plugin:
-
-```bash
-claude plugin install context-manager@duckysmacky
-```
-
-### Any other agents
-
-`npx skills` supports Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, and other agents. Let it detect installed agents automatically:
-
-```bash
-npx skills add duckysmacky/context-manager-skill
-```
-
 ## Example
 
-For example, a user can start that issue by invoking the skill with its ticket and
-initial context:
-
-```
-/context-manager Let's work on Jira ticket 'FW-1427'. Here is its description: "cascaded NVMe shelves on a dual-socket server fail to expose all 96 drives. ....". Also here is something that I learned after talking with the engineers: "...". Search the codebase for hot paths, possible issues and related code, then return with a report on your findings
-```
-
-The skill recognizes `FW-1427` as a new ticket-backed issue, scaffolds
-`.context/FW-1427/`, and records the supplied problem statement in `ISSUE.md`.
-The completed example shows how that context can evolve during the work.
-
-Also, the repository and skill include [a complete real-life example](skills/context-manager/examples/FW-1427/) of the skill's workflow being used.
+The repository and skill include [a complete real-life example](skills/context-manager/examples/FW-1427/) of the skill's workflow being used. The completed example shows how that context can evolve during the work.
 
 The materials were taken from a **real BIOS project**, where a single Jira ticket was worked on for ~3 months, with complex research, many attempts, and incremental solution discovery. It contains technical investigation, chronology, failed attempts, findings, conversations, and handoff state, providing a practical showcase of how the skill can be used throughout a complex real-world project.
 
-> [Note]
+> [!NOTE]
 > All sensitive and private information from the source folder was removed or anonymized to comply with company policies. In those places, the example provides renamed terms and placeholder files (such as logs), but all technical depth and the core issue were preserved.
 
 ## Motivation
